@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TaskFlow</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    pre {
+      background: #222;
+      color: #0f0;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+
+    .card {
+      background: #fafafa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+      border: 1px solid #eee;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🚀 TaskFlow</h1>
+
+  <div class="card">
+    <h2>Create Project</h2>
+    <input id="title" placeholder="Project Title">
+    <button onclick="createProject()">Create Project</button>
+  </div>
+
+  <div class="card">
+    <h2>Create Task</h2>
+    <input id="taskTitle" placeholder="Task Title">
+    <input id="projectId" placeholder="Project ID">
+    <button onclick="createTask()">Create Task</button>
+  </div>
+
+  <h2>Result</h2>
+  <pre id="output"></pre>
+
+</div>
+
+<script>
+const API = "http://localhost:5000/api";
+
+// Create Project
+async function createProject() {
+  const res = await fetch(API + "/projects", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: document.getElementById("title").value
+    })
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+}
+
+// Create Task
+async function createTask() {
+  const res = await fetch(API + "/tasks", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: document.getElementById("taskTitle").value,
+      project: document.getElementById("projectId").value
+    })
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
